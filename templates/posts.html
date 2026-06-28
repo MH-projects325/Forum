@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+
+{% for post in posts %}
+
+<div class="post">
+
+    <a href="/profile/{{ post.username }}">
+        <b>{{ post.username }}</b>
+    </a>
+
+    <p>{{ post.caption }}</p>
+
+    {% if post.filename.endswith((".jpg",".jpeg",".png",".gif",".webp")) %}
+
+        <img src="/uploads/{{ post.filename }}" width="500">
+
+    {% elif post.filename.endswith((".mp4",".webm",".mov")) %}
+
+        <video controls width="500">
+            <source src="/uploads/{{ post.filename }}">
+        </video>
+
+    {% endif %}
+
+</div>
+
+
+
+{% endfor %}
+</body>
+</html>

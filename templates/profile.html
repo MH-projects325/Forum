@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f2f4f7;
+    margin:0;
+}
+
+nav{
+    background:white;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+nav a{
+    margin-left:15px;
+    text-decoration:none;
+    color:#0078d4;
+    font-weight:bold;
+}
+
+.container{
+    width:600px;
+    margin:20px auto;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.05);
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>{{ user.username }}'s Profile</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/create">Post</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+<h3>Posts by {{ user.username }}</h3>
+
+{% for post in posts %}
+
+<div class="card">
+    <p>{{ post.caption }}</p>
+
+    {% if post.filename %}
+        <img src="/uploads/{{ post.filename }}">
+    {% endif %}
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
